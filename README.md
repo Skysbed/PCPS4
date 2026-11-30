@@ -1,13 +1,29 @@
-# PCPS4 — Windows games on your PS4
+<p align="center"><img src="launcher/art/icon0.png" width="200" alt="PCPS4 hourglass logo"></p>
+
+# PCPS4: Windows games on your PS4
 
 **Run PC (Windows) games on a jailbroken PS4.**
+
+> ### 🎄 An early Christmas present
+> I thought a handful of people would ever see this. Hundreds of you downloaded it.
+> So this is for you: a completely new launcher, and our official logo. Thank you, and merry Christmas.
+
+![The new launcher](docs/launcher-home.png)
+
+**New in the launcher** (coming in v0.2.0; the source is here now)
+
+- A new look with its own opening, smooth animation and sound.
+- **Drop a game in:** copy a game's folder to `/data/pcps4/games` over FTP and it shows up by itself. No setup file needed.
+- **Logos by themselves:** each game's logo is read from its own `.exe`. Put a `cover.png` in the folder to use your own.
+- It tells you when a game is still copying, is 32-bit (not supported yet) or is missing its program.
+- It warns you before starting anything that could lock up the console.
 
 PCPS4 is Wine, ported to the PS4's Orbis OS. Orbis is built on FreeBSD 9, so Wine's
 FreeBSD side runs nearly unmodified: the loader, ntdll, win32u, and an in-process
 wineserver all live inside one PS4 app, talking to the console's GNM GPU through
 RADV (Mesa's AMD Vulkan driver) behind a minimal native layer.
 
-Everything here is **early, experimental homebrew**. Today, on real hardware:
+Everything here is **early, experimental homebrew**. Items marked *(source only)* work on my PS4 but are **not in the package you can download yet**. On my own PS4:
 
 - **Minecraft: Java Edition 26.3 is playable** — Java 25 (Temurin) under Wine, the game's
   own **Vulkan renderer** on RADV, about 60 FPS in a world at 1920x1080, with the
@@ -20,12 +36,12 @@ Everything here is **early, experimental homebrew**. Today, on real hardware:
 - A console-style **launcher** lists the installed games, and every title closes
   cleanly back to it.
 
-- **Horizon** (an unofficial Rust rewrite of Minecraft 26.3, run from its Windows build) is playable:
+- *(source only)* **Horizon** (an unofficial Rust rewrite of Minecraft 26.3, run from its Windows build) is playable:
   real controller support, worlds that save, and a ~40 s load thanks to a RAM preload layer.
-- **Audio** through the PS4's `sceAudioOut` (a Wine audio driver adapted from prospero-win's).
-- **Real gamepad**: the DualShock 4 appears as an Xbox controller to XInput and
+- *(source only)* **Audio** through the PS4's `sceAudioOut` (a Wine audio driver adapted from prospero-win's). Works in Minecraft: Java Edition and Horizon.
+- *(source only)* **Real gamepad**: the DualShock 4 appears as an Xbox controller to XInput and
   Windows.Gaming.Input, alongside the optional keyboard/mouse mapping.
-- **Networking**: DNS through Sony's resolver, TLS through a GnuTLS build for the PS4.
+- *(source only)* **Networking**: DNS through Sony's resolver, TLS through a GnuTLS build for the PS4.
 
 It is far from finished: Minecraft needs an offline account, TLS handshakes are slow, and
 PS4 Pro mode is experimental.
@@ -40,7 +56,7 @@ milestone, the kernel findings behind them, and the current blocker in detail.
 | `mesa-radv-orbis-changes.patch` | Changes to the RADV ORBIS Mesa tree (base commit `1a59cc1`): splitting submissions larger than one console IB, video-out handover between swapchains, BGRA scan-out, copy-mode scan-out without overwriting queued frames, a bounded image acquire |
 | `build-ps4-module/` | Per-module build pipeline: linker script (16 KiB alignment), TLS stripping, PRX descriptor generation, packaging manifest, the RADV/`win32u`/`winevulkan` link shims, an import-tag verifier, the `scePad` XInput module, the controller-as-keyboard/mouse module, the kernel-pipe fallback, the GPU submit keepalive, the PS4 direct-memory backend, and the module build scripts |
 | `eboot-src/` | The bootstrap: runs the launcher, then loads `ntdll.prx` (from `/data/pcps4` if present) and calls `__wine_main`; returns to the launcher when a game exits |
-| `launcher/` | The native PS4 game launcher (software-rendered to video-out, `scePad` input); `gen_font.py` builds its font header |
+| `launcher/` | The native PS4 game launcher (drawn in software, sound, `scePad` input), its logo, font and sounds. See [launcher/README.md](launcher/README.md) |
 | `tools/` | On-console test programs (filesystem, clock and wait accuracy, OpenGL), a Java thread-dump agent, and the Minecraft download/arguments scripts |
 | `wine-ps4-shims/` | Headers and shims for the gaps between Wine and OrbisOS/FreeBSD 9 |
 | `WINE_PS4_STATUS.md` | Build recipe + status; start here to understand the port |

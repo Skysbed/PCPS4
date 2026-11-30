@@ -1,0 +1,14 @@
+# Recordings (all Creative Commons 0, checked on each Freesound page on 1 December 2026; high quality OGG previews)
+- 432248 jodybruchon, Chimes - video card heatsink being plucked and scraped 1.wav: https://freesound.org/people/jodybruchon/sounds/432248/
+- 193823 jhumbucker, Wine glass tinkles: https://freesound.org/people/jhumbucker/sounds/193823/
+- 795634 VizAion, Wood, Hit, Inside Piano, Very Low: https://freesound.org/people/VizAion/sounds/795634/
+- 616335 Rimych, Singing Bowl - Soft Stick Meditative Hit: https://freesound.org/people/Rimych/sounds/616335/
+- 378249 CawawaC, Asoada eerie movement creaking waterphone.wav: https://freesound.org/people/CawawaC/sounds/378249/
+- 49706 Halion, metal_spring_scrape_resonance.wav: https://freesound.org/people/Halion/sounds/49706/
+- 558826 Kinoton, Deep Whoosh #6: https://freesound.org/people/Kinoton/sounds/558826/
+- 137259 xenognosis, Salt pour.wav: https://freesound.org/people/xenognosis/sounds/137259/
+- 257958 FillSoko, Light Switch ON / OFF: https://freesound.org/people/FillSoko/sounds/257958/
+- 553077 Nox_Sound, Foley_Mechanism_Camera_Button_Mono_H5.wav: https://freesound.org/people/Nox_Sound/sounds/553077/
+- 51038 RutgerMuller, Glass Tapped By Fingernail.wav: https://freesound.org/people/RutgerMuller/sounds/51038/
+- 544270 sadlyshoe, rapping_tall-box.wav: https://freesound.org/people/sadlyshoe/sounds/544270/
+- 217482 abstraktgeneriert, Clicks.wav (downloaded, not used): https://freesound.org/people/abstraktgeneriert/sounds/217482/

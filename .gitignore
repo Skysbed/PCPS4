@@ -1,1 +1,5 @@
 __pycache__/
+launcher/launcher_font.h
+launcher/launcher_sounds.h
+launcher/build/
+launcher/sounds*/
