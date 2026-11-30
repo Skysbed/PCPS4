@@ -38,10 +38,10 @@ Everything here is **early, experimental homebrew**. Items marked *(source only)
 
 - *(source only)* **Horizon** (an unofficial Rust rewrite of Minecraft 26.3, run from its Windows build) is playable:
   real controller support, worlds that save, and a ~40 s load thanks to a RAM preload layer.
-- *(source only)* **Audio** through the PS4's `sceAudioOut` (a Wine audio driver adapted from prospero-win's). Works in Minecraft: Java Edition and Horizon.
+- *(source only)* **Audio** through the PS4's `sceAudioOut` (a Wine audio driver adapted from prospero-win's). Works in Minecraft: Java Edition.
 - *(source only)* **Real gamepad**: the DualShock 4 appears as an Xbox controller to XInput and
   Windows.Gaming.Input, alongside the optional keyboard/mouse mapping.
-- *(source only)* **Networking**: DNS through Sony's resolver, TLS through a GnuTLS build for the PS4.
+- *(source only)* **Networking**: DNS through Sony's resolver, TLS through a GnuTLS build for the PS4. Horizon can connect online servers however not through offical validated servers eg (hypixel.net)
 
 It is far from finished: Minecraft needs an offline account, TLS handshakes are slow, and
 PS4 Pro mode is experimental.
