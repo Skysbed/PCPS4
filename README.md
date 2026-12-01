@@ -8,9 +8,33 @@
 > I thought a handful of people would ever see this. Hundreds of you downloaded it.
 > So this is for you: a completely new launcher, and our official logo. Thank you, and merry Christmas.
 
-![The new launcher](docs/launcher-home.png)
+## Launcher preview
 
-**New in the launcher** (in v0.5.1-alpha)
+[![Watch the PCPS4 launcher preview](docs/launcher-home.png)](docs/launcher-preview-final.mp4)
+
+[Watch the 15-second launcher tour](docs/launcher-preview-final.mp4) · [Download the MP4](https://github.com/Skysbed/ps4-windows-games/raw/refs/heads/main/docs/launcher-preview-final.mp4)
+
+The preview shows the launcher with an example library. Games are supplied separately. Steam is in development and the v0.5.1-alpha package cannot launch it.
+
+## Install PCPS4 and add your first game
+
+1. **Install the launcher.** Get `PCPS4-launcher-0.5.1.pkg` from the [v0.5.1-alpha release](https://github.com/Skysbed/ps4-windows-games/releases/tag/v0.5.1-alpha) and install it with GoldHEN’s Package Installer. If you’re upgrading, follow the instructions on the release page.
+2. **Prepare the game on your computer.** Use an installed or extracted **64-bit Windows game** you own. Find the folder containing the game’s executable and keep its DLLs, data folders, and other files together.
+3. **Copy the entire game folder to the PS4.** Enable FTP in GoldHEN, then connect from an FTP client on the same network using the address and port GoldHEN displays. Open `/data/pcps4/games/` (create the folder if needed) and upload one folder per game. For example, the finished layout on the PS4 could look like this:
+
+   ```text
+   /data/pcps4/games/
+   └── MyGame/
+       ├── MyGame.exe
+       ├── MyGame_Data/
+       └── other files that came with the game
+   ```
+
+4. **Open PCPS4 and select the game in Library.** Wait for the transfer to finish, then press **✕** to play. If the tile is missing, choose **Settings → Look for games again**. If it reports a missing program, check that the game folder contains the extracted Windows executable.
+
+If a game still won’t start, include the game name, PKG version, and exact launcher message when asking in [community Q&A](https://github.com/Skysbed/ps4-windows-games/discussions/categories/q-a).
+
+## Launcher features
 
 - A new look with its own opening, smooth animation and sound.
 - **Drop a game in:** copy a game's folder to `/data/pcps4/games` over FTP and it shows up by itself. No setup file needed.
@@ -71,7 +95,7 @@ then creates its prefix on writable storage (`/data/wine`), starts the
 wineserver **in-process** (the console forbids forks), and programs the console's
 GPU through RADV with a GNM submission backend instead of Linux's amdgpu.
 
-## Requirements
+## Build and diagnostic requirements
 
 - A **jailbroken PS4** ([GoldHEN](https://github.com/GoldHEN/GoldHEN)) with the
   FTP and klog plugins enabled.
