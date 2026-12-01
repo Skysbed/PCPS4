@@ -10,9 +10,9 @@
 
 ## Launcher preview
 
-[![Watch the PCPS4 launcher preview](docs/launcher-home.png)](docs/launcher-preview-final.mp4)
+![Animated tour of PCPS4 Home, Library, and Settings](docs/launcher-tour.gif)
 
-[Watch the 15-second launcher tour](docs/launcher-preview-final.mp4) · [Download the MP4](https://github.com/Skysbed/ps4-windows-games/raw/refs/heads/main/docs/launcher-preview-final.mp4)
+[Open the full-resolution tour with sound](docs/launcher-preview-final.mp4) · [Download the MP4](https://github.com/Skysbed/ps4-windows-games/raw/refs/heads/main/docs/launcher-preview-final.mp4)
 
 The preview shows the launcher with an example library. Games are supplied separately. Steam is in development and the v0.5.1-alpha package cannot launch it.
 
@@ -42,35 +42,20 @@ If a game still won’t start, include the game name, PKG version, and exact lau
 - It tells you when a game is still copying, is 32-bit (not supported yet) or is missing its program.
 - It warns you before starting anything that could lock up the console.
 
-PCPS4 is Wine, ported to the PS4's Orbis OS. Orbis is built on FreeBSD 9, so Wine's
-FreeBSD side runs nearly unmodified: the loader, ntdll, win32u, and an in-process
-wineserver all live inside one PS4 app, talking to the console's GNM GPU through
-RADV (Mesa's AMD Vulkan driver) behind a minimal native layer.
+## What works today
 
-Everything here is **early, experimental homebrew**. Items marked *(source only)* work on my PS4 but are **not in the package you can download yet**. On my own PS4:
+**Public download · v0.5.1-alpha.** The released PKG includes the redesigned launcher and the v0.1.0 game runtime. It detects folders containing 64-bit Windows games and displays their covers. In-game audio and the Steam client are still pending a runtime release. See the [release notes](https://github.com/Skysbed/ps4-windows-games/releases/tag/v0.5.1-alpha) when comparing your results.
 
-- **Minecraft: Java Edition 26.3 is playable** — Java 25 (Temurin) under Wine, the game's
-  own **Vulkan renderer** on RADV, about 60 FPS in a world at 1920x1080, with the
-  controller mapped to keyboard and mouse, and saving worlds. Chunk generation still
-  causes short hitches.
-- **SuperTuxKart 1.5** (official 64-bit Windows build, unmodified) is playable on Vulkan,
-  and on Direct3D 9 through DXVK.
-- **Direct3D 8/9/10/11 through DXVK 3.1** and **OpenGL 4.6 through Mesa's Zink** draw on
-  the television.
-- A console-style **launcher** lists the installed games, and every title closes
-  cleanly back to it.
+**Development build · tested on PS4.** These results come from the project console. Games were tested on different runtime revisions.
 
-- *(source only)* **Horizon** (an unofficial Rust rewrite of Minecraft 26.3, run from its Windows build) is playable:
-  real controller support, worlds that save, and a ~40 s load thanks to a RAM preload layer.
-- *(source only)* **Audio** through the PS4's `sceAudioOut` (a Wine audio driver adapted from prospero-win's). Works in Minecraft: Java Edition.
-- *(source only)* **Real gamepad**: the DualShock 4 appears as an Xbox controller to XInput and
-  Windows.Gaming.Input, alongside the optional keyboard/mouse mapping.
-- *(source only)* **Networking**: DNS through Sony's resolver, TLS through a GnuTLS build for the PS4. Horizon can connect online servers however not through offical validated servers eg (hypixel.net)
-
-It is far from finished: Minecraft needs an offline account, TLS handshakes are slow, and
-PS4 Pro mode is experimental.
-Follow development in [WINE_PS4_STATUS.md](WINE_PS4_STATUS.md), which documents every
-milestone, the kernel findings behind them, and the current blocker in detail.
+| Game or feature | Observed on the development console |
+|---|---|
+| Minecraft: Java Edition 26.3 | About 60 FPS in a 1080p Vulkan world. World saving and audio work. The multiplayer list showed pings for Hypixel and CubeCraft. |
+| Horizon | Playable with the controller through Windows.Gaming.Input. Worlds save, and preloading game resources speeds up startup. |
+| SuperTuxKart 1.5 | The 64-bit Windows build runs with Vulkan and with Direct3D 9 through DXVK. |
+| Muck | In one on-console session the overlay showed about 60 FPS at Ultra settings and 99% GPU utilization. Performance varies by scene. |
+| Steam | Sign-in, the Library, the Store, and game downloads work. Just Act Natural reached its menu and initialized Steamworks with Steam running in the background. Other games can still stall during first-time setup. |
+| Input and audio | XInput and Windows.Gaming.Input can read the DualShock 4. A keyboard/mouse mapping covers games that need it. Wine sends game audio to the PS4 output. |
 
 ## What this repository contains
 
@@ -88,12 +73,9 @@ milestone, the kernel findings behind them, and the current blocker in detail.
 
 ## How it works
 
-A PS4 app boots a small `eboot` that loads Wine's `ntdll` as a PS4 PRX module.
-PRX modules can't carry TLS and must be 16 KiB page-aligned, so the build patches
-the ELF: TLS is stripped and locale is served from a process-global shim. Wine
-then creates its prefix on writable storage (`/data/wine`), starts the
-wineserver **in-process** (the console forbids forks), and programs the console's
-GPU through RADV with a GNM submission backend instead of Linux's amdgpu.
+PCPS4 runs Wine on Orbis OS. A native launcher starts the game, Wine provides the Windows APIs, and Mesa RADV sends Vulkan work to the PS4 GPU. DXVK translates Direct3D 8 through 11 to Vulkan. OpenGL uses Mesa Zink.
+
+The public runtime hosts Wine and its server inside the PS4 app. Development builds can also run helper processes for Steam while the main app handles game rendering.
 
 ## Build and diagnostic requirements
 
@@ -109,28 +91,13 @@ GPU through RADV with a GNM submission backend instead of Linux's amdgpu.
   python3 build-ps4-module/klog_capture.py klog.txt 120
   ```
 
-## Status and roadmap
+## Development priorities
 
-**Want to run it on a console?** See [INSTALL.md](INSTALL.md) for installing
-the current build and collecting diagnostic logs.
+- Make Steam game launches reliable from installation through first-time setup and gameplay.
+- Check frame times, input, and audio across more games, and rerun games after shared runtime changes.
+- Extend compatibility to 32-bit Windows games and continue testing PS4 Pro mode.
 
-1. ~~Wine Unix-side builds for PS4~~ ✅
-2. ~~Module pipeline (PRX, TLS, alignment, descriptors)~~ ✅
-3. ~~Runtime boots on hardware; prefix created; wineserver loads~~ ✅
-4. ~~In-process wineserver connects; NLS loads; `SCM_RIGHTS` fd-passing replaced
-   with in-process descriptors; client/server handshake works~~ ✅
-5. ~~Wine's first server request (`init_first_thread`) completes on hardware;
-   process and first thread created~~ ✅
-6. ~~Process-parameter setup; the Windows executable and the PE `ntdll.dll` are
-   mapped; Windows syscalls dispatch into Wine; the PE loader loads DLLs~~ ✅
-7. ~~The program's full import closure loads and initialises; a Windows program
-   runs to `ExitProcess`~~ ✅
-8. ~~Graphics: Vulkan, Direct3D (wined3d and DXVK) and OpenGL (Zink) reach the screen~~ ✅
-9. ~~Real games: SuperTuxKart, then Minecraft: Java Edition on Vulkan~~ ✅
-10. ~~Launcher, controller input, clean exit back to the launcher~~ ✅
-11. ~~Audio, real gamepad, networking (DNS + TLS)~~ ✅
-12. **PS4 Pro mode** (driver describes the Pro GPU in NEO mode) — in testing
-13. Faster TLS, fewer frame-time spikes, 32-bit (WoW64) games, Steam integration
+For build history and technical details, see [the porting notes](WINE_PS4_STATUS.md). For help with the public release, see [the installation guide](INSTALL.md) or [ask the community](https://github.com/Skysbed/ps4-windows-games/discussions/categories/q-a).
 
 ## Credits and standing on shoulders
 
