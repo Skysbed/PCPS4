@@ -30,7 +30,7 @@
 
 #include "launcher_font.h"
 
-#define LAUNCHER_VERSION "0.5.1"
+#define LAUNCHER_VERSION "0.5.2"
 
 #ifndef PCPS4_ROOT
 #define PCPS4_ROOT "/data/pcps4"
@@ -912,10 +912,33 @@ static Watch *find_watch(const char *id)
     return NULL;
 }
 
-static int is_risky(const Game *g)
+/* "PCPS4_MULTIPROCESS=1", however it is spaced: any value but 0 or nothing turns several processes on. */
+static int risky_line(const char *line)
 {
-    for (int i = 0; i < g->nenvs; i++) if (!strcmp(g->envs[i], "PCPS4_MULTIPROCESS=1")) return 1;
-    return 0;
+    const char *key = "PCPS4_MULTIPROCESS";
+    size_t n = strlen(key);
+    while (*line == ' ' || *line == '\t') line++;
+    if (strncmp(line, key, n)) return 0;
+    line += n;
+    while (*line == ' ' || *line == '\t') line++;
+    if (*line++ != '=') return 0;
+    while (*line == ' ' || *line == '\t') line++;
+    return *line && *line != '0' && *line != '\r' && *line != '\n';
+}
+
+/* Looks at everything that would be written for this launch: the shared settings, the game's own, and its run mode's.
+ * mode -1: none chosen. mode < -1: any of them (what the tile shows). */
+static int is_risky(const Game *g, int mode)
+{
+    char line[512];
+    int risky = 0;
+    FILE *f = fopen(PCPS4_ROOT "/env_common.txt", "r");
+    if (f) { while (!risky && fgets(line, sizeof(line), f)) risky = risky_line(line); fclose(f); }
+    for (int i = 0; !risky && i < g->nenvs; i++) risky = risky_line(g->envs[i]);
+    for (int m = 0; m < g->nmodes; m++)
+        if (mode < -1 || m == mode)
+            for (int i = 0; !risky && i < g->mode_nenvs[m]; i++) risky = risky_line(g->mode_envs[m][i]);
+    return risky;
 }
 
 static int by_recent(const void *a, const void *b)
@@ -994,7 +1017,7 @@ static void load_game(const char *id)
         if (!(f = fopen(path, "rb"))) g->state = ST_NO_EXE;
         else fclose(f);
     }
-    g->risky = is_risky(g);
+    g->risky = is_risky(g, -2);
     ngames++;
 }
 
@@ -2645,23 +2668,37 @@ static int write_launch_files(const Game *g, int mode)
 
 
 /* A program on the same network (over FTP) can ask for a launch by writing one game folder id to this file. The id is
- * matched against the scanned library, never treated as a path; a request that matches nothing is left in place. */
+ * matched against the scanned library, never treated as a path. It goes through the same checks as a press of Cross:
+ * a game whose program is missing is refused, and one that can lock the console up is only started when the file's
+ * second line says risk=accepted. A refused request is removed, so it cannot fire later by surprise; one that matches
+ * nothing is left in place, as it may be for a game that is still being copied. */
 #define AUTO_LAUNCH_FILE PCPS4_ROOT "/auto_launch.txt"
 
 static int poll_auto_launch(int *out)
 {
-    char id[sizeof(games[0].id)];
+    char id[sizeof(games[0].id)], more[64] = "";
     FILE *f;
 
     if (!(f = fopen(AUTO_LAUNCH_FILE, "r"))) return 0;
     if (!fgets(id, sizeof(id), f)) { fclose(f); return 0; }
+    if (!fgets(more, sizeof(more), f)) more[0] = 0;
     fclose(f);
     trim(id);
+    trim(more);
     if (!id[0]) return 0;
     for (int i = 0; i < ngames; i++)
         if (!strcmp(games[i].id, id))
         {
-            if (write_launch_files(&games[i], games[i].nmodes >= 1 ? last_mode(&games[i]) : -1) < 0) return 0;
+            const int mode = games[i].nmodes >= 1 ? last_mode(&games[i]) : -1;
+            const int risky = is_risky(&games[i], mode);
+            if (games[i].state != ST_OK || (risky && strcmp(more, "risk=accepted")))
+            {
+                llog("auto launch refused (state %ld, experimental %ld)", games[i].state, risky);
+                remove(AUTO_LAUNCH_FILE);
+                toast(games[i].state != ST_OK ? "%s: program missing" : "%s needs to be started by hand", games[i].name);
+                return 0;
+            }
+            if (write_launch_files(&games[i], mode) < 0) return 0;
             if (remove(AUTO_LAUNCH_FILE) < 0) llog("auto launch consume failed", 0, 0);
             *out = i;
             return 1;
@@ -2697,7 +2734,7 @@ static int start_game(int step)
         ui.mode = g->nmodes == 1 ? 0 : -1;
         if (g->nmodes >= 2) { open_panel(P_MODE); ui.psel = last_mode(g); return DO_NOTHING; }
     }
-    if (step < 2 && g->risky) { open_panel(P_RISK); return DO_NOTHING; }
+    if (step < 2 && is_risky(g, ui.mode)) { open_panel(P_RISK); return DO_NOTHING; }
     ui.panel = P_NONE;
     if (write_launch_files(g, ui.mode) == 0) return DO_LAUNCH;
     toast("%s", "Couldn't save the launch settings");

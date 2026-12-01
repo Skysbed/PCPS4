@@ -10,7 +10,7 @@
 
 ![The new launcher](docs/launcher-home.png)
 
-**New in the launcher** (coming in v0.2.0; the source is here now)
+**New in the launcher** (in v0.5.1-alpha)
 
 - A new look with its own opening, smooth animation and sound.
 - **Drop a game in:** copy a game's folder to `/data/pcps4/games` over FTP and it shows up by itself. No setup file needed.
