@@ -136,5 +136,10 @@ This project is assembled from, and impossible without, these projects:
 
 ## License
 
-Wine is LGPL-2.1-or-later; this port preserves it (`LICENSE`). Everything else
-here follows the same terms.
+PCPS4 is open source and free, but not for sale. The Wine engine parts stay
+LGPL-2.1-or-later like Wine itself (`LICENSE`). Everything else written for
+PCPS4 (the launcher, the boot loader, tools and docs) is under the PolyForm
+Noncommercial 1.0.0 licence (`LICENSE-POLYFORM-NC.md`): use it, change it and
+share it freely, but don't sell it. Forks are welcome under a different name.
+[NOTICE.md](NOTICE.md) has which licence covers which folder, the third-party
+parts, and the rule for the PCPS4 name and logo.

@@ -1,2 +1,4 @@
 PCPS4 — Wine ported to the PlayStation 4 (Orbis OS)
-The Wine-derived code in this repository follows LGPL-2.1-or-later (see LICENSE).
+The Wine engine parts follow LGPL-2.1-or-later (see LICENSE). The rest of PCPS4
+follows the PolyForm Noncommercial License 1.0.0 (see LICENSE-POLYFORM-NC.md).
+NOTICE.md says which licence covers which folder.
