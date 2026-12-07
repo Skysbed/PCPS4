@@ -4,6 +4,8 @@
 
 **Run PC (Windows) games on a jailbroken PS4.**
 
+**Compatibility in v0.5.1-alpha.** PCPS4 is experimental. Most Windows games may still fail to load, show a black screen, or exit before the first frame. The launcher can recognize a game even when the PS4 graphics driver or the Windows compatibility layer lacks a feature its engine needs. The [tested games below](#what-works-today) list results from specific builds. We’ll update those results as compatibility improves.
+
 > ### 🎄 An early Christmas present
 > I thought a handful of people would ever see this. Hundreds of you downloaded it.
 > So this is for you: a completely new launcher, and our official logo. Thank you, and merry Christmas.
