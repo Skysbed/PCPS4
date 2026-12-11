@@ -65,11 +65,11 @@ If a game still won’t start, include the game name, PKG version, and exact lau
 
 | Game or feature | Observed on the development console |
 |---|---|
-| Minecraft: Java Edition 26.3 | About 60 FPS in a 1080p Vulkan world. World saving and game sound work. |
-| Horizon | Playable in a world with the controller through Windows.Gaming.Input. Preloading game resources speeds up startup. No sound yet. |
+| Minecraft: Java Edition 26.3 | About 60 FPS in a 1080p Vulkan world. World saving and game sound work. The multiplayer list showed pings for Hypixel and CubeCraft. |
+| Horizon | Playable in a world with the controller through Windows.Gaming.Input. Worlds save, and preloading game resources speeds up startup. No sound yet. |
 | SuperTuxKart 1.5 | The 64-bit Windows build runs with Vulkan and with Direct3D 9 through DXVK. |
 | Muck | In one on-console session the overlay showed about 60 FPS at Ultra settings and 99% GPU utilization. Performance varies by scene, and some builds crash at startup. |
-| Steam | Sign-in, the Library, the Store, and game downloads work. With Steam running in the background, a game's Steamworks library started and saw the signed-in account. Starting games from Steam is still being worked on. |
+| Steam | Sign-in, the Library, the Store, and game downloads work. Just Act Natural reached its menu and started Steamworks with Steam running in the background. Starting games from Steam is still being worked on. |
 | Input and audio | XInput and Windows.Gaming.Input can read the DualShock 4. A keyboard/mouse mapping covers games that need it. Game sound plays through the PS4 in Minecraft; other games are still being checked. |
 
 ## Support PCPS4
