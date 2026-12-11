@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCPS4: Run Windows PC Games on a Jailbroken PS4</title>
+<meta name="description" content="PCPS4 is free PS4 homebrew that runs Windows PC games on a jailbroken PS4 with GoldHEN. It ports Wine to the PS4 and adds a launcher that finds your games for you.">
+<link rel="canonical" href="https://skysbed.github.io/PCPS4/">
+<link rel="icon" href="donate/icon0.png">
+<meta property="og:site_name" content="PCPS4">
+<meta property="og:title" content="PCPS4: Windows PC games on your PS4">
+<meta property="og:description" content="Free PS4 homebrew that runs Windows PC games on a jailbroken PS4. Made by one developer, with its source on GitHub.">
+<meta property="og:url" content="https://skysbed.github.io/PCPS4/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://skysbed.github.io/PCPS4/launcher-home.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The PCPS4 launcher on a PS4, showing SuperTuxKart in the game library">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0F14">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PCPS4",
+  "description": "PS4 homebrew that runs Windows PC games on a jailbroken PS4, using Wine ported to the PS4 and a launcher that finds your games.",
+  "url": "https://skysbed.github.io/PCPS4/",
+  "image": "https://skysbed.github.io/PCPS4/launcher-home.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "PlayStation 4 (jailbroken, GoldHEN)",
+  "softwareVersion": "0.5.1-alpha",
+  "downloadUrl": "https://github.com/Skysbed/PCPS4/releases/download/v0.5.1-alpha/PCPS4-launcher-0.5.1.pkg",
+  "sameAs": ["https://github.com/Skysbed/PCPS4"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+/* Same look as the donate page and the PCPS4 launcher (Figtree, aurora, smoked glass).
+   Effects adapted from React Bits (reactbits.dev), (c) David Haz, MIT + Commons Clause.
+   Figtree font: SIL Open Font License (donate/fonts/OFL.txt). */
+@font-face { font-family: "Figtree"; src: url("donate/fonts/Figtree.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
+:root {
+  --bg: #0E0F14; --text: #F4F5F8; --muted: #B0B5C2; --faint: #808696;
+  --accent: #8FB8F2; --warn: #FFC45C; --ok: #62D2A8; --pink: #EA4AAA;
+  --hair: rgba(255,255,255,.10); --glass: rgba(9,10,14,.51); --r-panel: 26px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 450 17px/1.6 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code { font: 500 .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 6px; }
+
+.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg); }
+.aurora span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .62; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
+.aurora .a1 { width: 70vw; height: 60vh; left: -18vw; top: -22vh; background: radial-gradient(closest-side, #5C80B0, transparent); }
+.aurora .a2 { width: 60vw; height: 55vh; right: -20vw; top: 8vh; background: radial-gradient(closest-side, #605680, transparent); animation-duration: 32s; animation-delay: -8s; }
+.aurora .a3 { width: 46vw; height: 44vh; left: 30vw; top: 38vh; background: radial-gradient(closest-side, #8a3f6e, transparent); opacity: .36; animation-duration: 38s; animation-delay: -14s; }
+.aurora::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(14,15,20,.85) 100%); }
+@keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vw,6vh,0) scale(1.12); } 100% { transform: translate3d(-6vw,10vh,0) scale(.94); } }
+.grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+main { max-width: 900px; margin: 0 auto; padding: 56px 24px 96px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; letter-spacing: -.01em; }
+.brand img { width: 40px; height: 40px; border-radius: 12px; }
+.brand:hover { text-decoration: none; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { color: var(--muted); font-weight: 600; font-size: 15px; }
+.top nav a.heart { color: #F59BD0; }
+
+.caps { text-transform: uppercase; letter-spacing: .16em; font-size: 12.5px; font-weight: 600; color: var(--faint); }
+h1 { font-size: clamp(42px, 7.6vw, 74px); line-height: 1.03; font-weight: 780; letter-spacing: -.028em; margin: 14px 0 18px; }
+h2 { font-size: 28px; font-weight: 720; letter-spacing: -.018em; margin: 0 0 6px; }
+h3 { font-size: 18px; font-weight: 680; margin: 0 0 4px; }
+.lead { color: var(--muted); font-size: 19.5px; max-width: 640px; margin: 0; }
+.lead b { color: var(--text); }
+.shiny { background: linear-gradient(110deg, #CED6E6 0%, #CED6E6 40%, #FFFFFF 50%, #CED6E6 60%, #CED6E6 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #fff; animation: shine 3.2s cubic-bezier(.37,0,.63,1) infinite; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+.play { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 8px 22px 8px 8px; background: #F4F5F8; color: #0E0F14; font: 700 16px/1 "Figtree", sans-serif; box-shadow: 0 8px 30px -10px rgba(143,184,242,.55); transition: transform .15s; }
+.play:hover { text-decoration: none; }
+.play:active { transform: scale(.97); }
+.play:focus-visible, .ghost:focus-visible, .love:focus-visible { outline: 3px solid #C4CEE0; outline-offset: 3px; }
+.play .dot { width: 30px; height: 30px; border-radius: 50%; background: #14161D; display: grid; place-items: center; }
+.play .dot svg { width: 15px; height: 15px; stroke: var(--accent); }
+.play::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; mix-blend-mode: soft-light; animation: glint 4.5s ease-in-out infinite; }
+@keyframes glint { 0%, 70% { background-position: 150% 0; } 95%, 100% { background-position: -150% 0; } }
+.ghost, .love { color: var(--text); font-weight: 650; font-size: 16px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.ghost:hover, .love:hover { text-decoration: none; background: rgba(255,255,255,.05); }
+.love { box-shadow: inset 0 0 0 1px rgba(234,74,170,.65); }
+.love span { color: #F59BD0; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.chip { font-size: 14px; font-weight: 500; color: var(--muted); padding: 5px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+
+.shot { margin: 56px 0 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--hair), 0 40px 80px -40px rgba(0,0,0,.9); }
+.shot figcaption { color: var(--faint); font-size: 14.5px; margin-top: 12px; }
+
+.glass { --sx: 50%; --sy: 0%; --sp: 0; position: relative; isolation: isolate; border-radius: var(--r-panel); padding: 30px; background: linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.03)), var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+.glass::before, .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.glass::before { z-index: -1; opacity: calc(var(--sp) * .22); background: radial-gradient(circle 280px at var(--sx) var(--sy), rgba(143,184,242,.9), rgba(143,184,242,.25) 45%, transparent 75%); }
+.glass::after { padding: 1.3px; background: radial-gradient(circle 160px at var(--sx) var(--sy), rgba(255,255,255, calc(var(--sp) * .55)), transparent 100%), linear-gradient(135deg, rgba(255,255,255,.41), rgba(255,255,255,.09) 35%, rgba(255,255,255,.06) 65%, rgba(255,255,255,.30)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+section { margin-top: 56px; scroll-margin-top: 24px; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+.note { color: var(--muted); font-size: 15.5px; }
+.warn { display: flex; gap: 12px; align-items: flex-start; margin-top: 40px; padding: 16px 18px; border-radius: 16px; background: rgba(255,196,92,.07); box-shadow: inset 0 0 0 1px rgba(255,196,92,.28); color: var(--muted); font-size: 15.5px; }
+.warn b { color: var(--warn); }
+
+.works { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.works th { text-align: left; font-weight: 650; color: var(--text); padding: 14px 18px 14px 0; vertical-align: top; width: 30%; }
+.works td { color: var(--muted); padding: 14px 0; vertical-align: top; }
+.works tr + tr th, .works tr + tr td { border-top: 1px solid var(--hair); }
+@media (max-width: 620px) { .works th, .works td { display: block; width: auto; padding: 0; } .works th { padding-top: 14px; } .works td { padding: 2px 0 14px; border-top: 0 !important; } }
+
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 18px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 38px 1fr; gap: 14px; color: var(--muted); font-size: 16px; }
+.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: var(--text); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.steps b { color: var(--text); }
+
+.support { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.support p { color: var(--muted); margin: 6px 0 0; max-width: 520px; }
+@media (max-width: 680px) { .support { grid-template-columns: 1fr; } .glass { padding: 22px; } }
+
+.faq details { border-top: 1px solid var(--hair); padding: 16px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--hair); }
+.faq summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--faint); font-weight: 500; font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+
+footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 14.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer p { margin: 0; max-width: 560px; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 560px) { main { padding-top: 32px; } .top { margin-bottom: 44px; } .top nav a.hide-s { display: none; } }
+@media (prefers-reduced-motion: reduce) { .aurora span, .shiny, .play::after { animation: none !important; } .shiny { background: none; -webkit-text-fill-color: currentColor; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <div class="top">
+    <a class="brand" href="./"><img src="donate/icon0.png" alt="">PCPS4</a>
+    <nav aria-label="Site">
+      <a class="hide-s" href="#what-works">What works</a>
+      <a class="hide-s" href="#install">Install</a>
+      <a class="heart" href="donate/">♥ Support</a>
+      <a href="https://github.com/Skysbed/PCPS4">GitHub ↗</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="caps">Free PS4 homebrew</div>
+    <h1><span class="shiny">Windows PC games on your PS4</span></h1>
+    <p class="lead"><b>PCPS4 runs PC (Windows) games on a jailbroken PS4.</b> It brings Wine to the PS4 and adds a launcher that finds your games for you. Copy a game over, pick it, press ✕.</p>
+    <div class="cta">
+      <a class="play" href="https://github.com/Skysbed/PCPS4/releases/tag/v0.5.1-alpha"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span>Download v0.5.1-alpha</span></a>
+      <a class="love" href="donate/"><span>♥</span> Support PCPS4</a>
+      <a class="ghost" href="https://github.com/Skysbed/PCPS4">View on GitHub ↗</a>
+    </div>
+    <div class="chips"><span class="chip">Free to use</span><span class="chip">Source on GitHub</span><span class="chip">One developer</span></div>
+  </header>
+
+  <div class="warn" role="note"><span><b>Experimental.</b> Most Windows games may still fail to load, show a black screen, or exit before the first frame. The games below are results from specific builds, and they'll be updated as compatibility improves.</span></div>
+
+  <figure class="shot">
+    <img src="launcher-home.png" width="1280" height="720" alt="The PCPS4 launcher on a PS4, showing SuperTuxKart selected in the Your games row">
+    <figcaption>The PCPS4 launcher with an example library. Games are supplied separately. <a href="launcher-preview-final.mp4">Watch the tour with sound</a></figcaption>
+  </figure>
+
+  <section id="what-works" class="glass spot" aria-labelledby="h-works">
+    <h2 id="h-works">What works today</h2>
+    <p class="sub">Tested on the project's development PS4. Games were tested on different runtime revisions. The public v0.5.1-alpha download includes the new launcher and the v0.1.0 game runtime; in-game audio and the Steam client are still waiting on a runtime release.</p>
+    <table class="works">
+      <tr><th scope="row">Minecraft: Java Edition 26.3</th><td>About 60 FPS in a 1080p Vulkan world. World saving and game sound work. The multiplayer list showed pings for Hypixel and CubeCraft.</td></tr>
+      <tr><th scope="row">Horizon</th><td>Playable in a world with the controller through Windows.Gaming.Input. Worlds save, and preloading game resources speeds up startup. No sound yet.</td></tr>
+      <tr><th scope="row">SuperTuxKart 1.5</th><td>The 64-bit Windows build runs with Vulkan and with Direct3D 9 through DXVK.</td></tr>
+      <tr><th scope="row">Muck</th><td>In one on-console session the overlay showed about 60 FPS at Ultra settings and 99% GPU utilization. Performance varies by scene, and some builds crash at startup.</td></tr>
+      <tr><th scope="row">Steam</th><td>Sign-in, the Library, the Store, and game downloads work. Just Act Natural reached its menu and started Steamworks with Steam running in the background. Starting games from Steam is still being worked on.</td></tr>
+      <tr><th scope="row">Controller and sound</th><td>XInput and Windows.Gaming.Input can read the DualShock 4. A keyboard/mouse mapping covers games that need it. Game sound plays through the PS4 in Minecraft; other games are still being checked.</td></tr>
+    </table>
+  </section>
+
+  <section id="install" aria-labelledby="h-install">
+    <h2 id="h-install">Install it and add your first game</h2>
+    <p class="sub">You need a jailbroken PS4 running GoldHEN, and a 64-bit Windows game you own.</p>
+    <ol class="steps">
+      <li><span><b>Install the launcher.</b> Get <code>PCPS4-launcher-0.5.1.pkg</code> from the <a href="https://github.com/Skysbed/PCPS4/releases/tag/v0.5.1-alpha">v0.5.1-alpha release</a> and install it with GoldHEN's Package Installer. Upgrading? Delete the old PCPS4 app first; your games stay.</span></li>
+      <li><span><b>Get the game folder ready.</b> Use an installed or extracted 64-bit Windows game. Keep its <code>.exe</code>, DLLs and data folders together.</span></li>
+      <li><span><b>Copy the whole folder to the PS4.</b> Turn on FTP in GoldHEN, connect from your computer, and upload one folder per game to <code>/data/pcps4/games/</code>.</span></li>
+      <li><span><b>Open PCPS4 and pick the game in Library.</b> When the copy finishes, press ✕ to play. If the game doesn't show, choose Settings → Look for games again.</span></li>
+    </ol>
+    <p class="note" style="margin-top:22px">The <a href="https://github.com/Skysbed/PCPS4#install-pcps4-and-add-your-first-game">full install guide</a> has the folder layout and what to do if a game doesn't show up. Stuck? Ask in <a href="https://github.com/Skysbed/PCPS4/discussions/categories/q-a">community Q&amp;A</a>.</p>
+  </section>
+
+  <section class="glass spot support" aria-labelledby="h-support">
+    <div>
+      <h2 id="h-support">Help keep PCPS4 going</h2>
+      <p>I build PCPS4 on my own, and every build is free for anyone to use. If it has brought your PS4 back to life, or saved you buying a gaming PC, any amount helps.</p>
+    </div>
+    <a class="play" href="donate/"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span>Support PCPS4</span></a>
+  </section>
+
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq" style="margin-bottom:14px">Questions</h2>
+    <details><summary>Do I need a jailbroken PS4?</summary><p>Yes. PCPS4 is homebrew. It installs as a package through GoldHEN, and games are copied over with GoldHEN's FTP server.</p></details>
+    <details><summary>Which games can it run?</summary><p>64-bit Windows games. 32-bit games aren't supported yet, and many games still fail to start. See <a href="#what-works">what works today</a> for tested results.</p></details>
+    <details><summary>Can I play my Steam games?</summary><p>Not yet. The Steam client is in development: sign-in, the Library, the Store and downloads work on the development console, but the v0.5.1-alpha package can't launch Steam.</p></details>
+    <details><summary>Is PCPS4 free?</summary><p>Yes, every build is free and its source is on GitHub. It's licensed for non-commercial use, so it isn't for sale. <a href="donate/">Donations</a> help it improve faster.</p></details>
+    <details><summary>Does it come with games?</summary><p>No. Use games you own, copied from your computer.</p></details>
+  </section>
+
+  <footer>
+    <p>PCPS4 is an independent project and isn't affiliated with Sony Interactive Entertainment.</p>
+    <nav aria-label="Footer"><a href="https://github.com/Skysbed/PCPS4">GitHub</a><a href="https://github.com/Skysbed/PCPS4/releases">Releases</a><a href="donate/">Support</a></nav>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.spot'));
+  cards.forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+      c.style.setProperty('--sp', '1');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--sp', '0'); });
+  });
+})();
+</script>
+</body>
+</html>
