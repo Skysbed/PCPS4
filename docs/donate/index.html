@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support PCPS4</title>
+<meta name="description" content="PCPS4 runs Windows PC games on a jailbroken PS4. It's free and made by one developer. Chip in any amount with USDC to help it get better faster.">
+<meta property="og:title" content="Support PCPS4: Windows PC games on a PS4">
+<meta property="og:description" content="Free, open source and made by one developer. Chip in any amount to help Steam and more games arrive sooner.">
+<meta property="og:url" content="https://skysbed.github.io/PCPS4/donate/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E0F14">
+<style>
+/* Look matches the PCPS4 launcher (Figtree, aurora, smoked glass, shiny type on hairlines).
+   Effects adapted from React Bits (reactbits.dev), (c) David Haz, MIT + Commons Clause.
+   Figtree font: SIL Open Font License (fonts/OFL.txt). */
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --bg: #0E0F14;
+  --text: #F4F5F8;
+  --muted: #B0B5C2;
+  --faint: #808696;
+  --accent: #8FB8F2;
+  --warn: #FFC45C;
+  --ok: #62D2A8;
+  --hair: rgba(255,255,255,.10);
+  --glass: rgba(9,10,14,.51);
+  --r-panel: 26px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0; color: var(--text); background: transparent;
+  font: 450 17px/1.6 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Aurora background (launcher house colours) ---------- */
+.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg); }
+.aurora span {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: .62; will-change: transform;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora .a1 { width: 70vw; height: 60vh; left: -18vw; top: -22vh; background: radial-gradient(closest-side, #5C80B0, transparent); }
+.aurora .a2 { width: 60vw; height: 55vh; right: -20vw; top: 8vh; background: radial-gradient(closest-side, #605680, transparent); animation-duration: 32s; animation-delay: -8s; }
+.aurora .a3 { width: 46vw; height: 44vh; left: 30vw; top: 38vh; background: radial-gradient(closest-side, #8a3f6e, transparent); opacity: .36; animation-duration: 38s; animation-delay: -14s; }
+.aurora::after { /* soft vignette so the bottom stays deep */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(14,15,20,.85) 100%);
+}
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(8vw,6vh,0) scale(1.12); }
+  100% { transform: translate3d(-6vw,10vh,0) scale(.94); }
+}
+.grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+main { max-width: 820px; margin: 0 auto; padding: 64px 24px 96px; }
+
+/* ---------- Top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; letter-spacing: -.01em; }
+.brand img { width: 40px; height: 40px; border-radius: 12px; }
+.brand:hover { text-decoration: none; }
+.top a.gh { color: var(--muted); font-weight: 600; font-size: 15px; }
+
+/* ---------- Type ---------- */
+.caps { text-transform: uppercase; letter-spacing: .16em; font-size: 12.5px; font-weight: 600; color: var(--faint); }
+h1 { font-size: clamp(44px, 8vw, 76px); line-height: 1.02; font-weight: 780; letter-spacing: -.028em; margin: 14px 0 18px; }
+h2 { font-size: 26px; font-weight: 700; letter-spacing: -.016em; margin: 0; }
+.lead { color: var(--muted); font-size: 19px; max-width: 600px; margin: 0; }
+
+/* ShinyText (React Bits) tuned to the launcher's silver -> white sweep */
+.shiny {
+  background: linear-gradient(110deg, #CED6E6 0%, #CED6E6 40%, #FFFFFF 50%, #CED6E6 60%, #CED6E6 100%) 0 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #fff;
+  animation: shine 3.2s cubic-bezier(.37,0,.63,1) infinite;
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Launcher-style chips: transparent with a hairline */
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+a.play:hover { text-decoration: none; }
+.ghost { color: var(--text); font-weight: 650; font-size: 16px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.ghost:hover { text-decoration: none; background: rgba(255,255,255,.05); }
+.story { color: var(--muted); font-size: 17px; max-width: 600px; margin: 16px 0 0; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.chip { font-size: 14px; font-weight: 500; color: var(--muted); padding: 5px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.chip b { color: var(--text); font-weight: 600; }
+
+/* ---------- Smoked glass + SpotlightCard (React Bits) ---------- */
+.glass {
+  --sx: 50%; --sy: 0%; --sp: 0;
+  position: relative; isolation: isolate; border-radius: var(--r-panel); padding: 30px;
+  background: linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.03)), var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
+}
+.glass::before, .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.glass::before { /* spotlight pool, accent tinted */
+  z-index: -1; opacity: calc(var(--sp) * .22);
+  background: radial-gradient(circle 280px at var(--sx) var(--sy), rgba(143,184,242,.9), rgba(143,184,242,.25) 45%, transparent 75%);
+}
+.glass::after { /* lit rim: brighter top-left, plus the edge nearest the cursor */
+  padding: 1.3px;
+  background:
+    radial-gradient(circle 160px at var(--sx) var(--sy), rgba(255,255,255, calc(var(--sp) * .55)), transparent 100%),
+    linear-gradient(135deg, rgba(255,255,255,.41), rgba(255,255,255,.09) 35%, rgba(255,255,255,.06) 65%, rgba(255,255,255,.30));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ---------- Goal ---------- */
+.goal { margin-top: 56px; }
+.goes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 22px; border-top: 1px solid var(--hair); }
+.goes div { padding: 16px 18px 2px 0; }
+.goes div + div { padding-left: 18px; border-left: 1px solid var(--hair); }
+.goes b { display: block; color: var(--text); font-weight: 650; font-size: 15.5px; margin-bottom: 4px; }
+.goes span { color: var(--muted); font-size: 14.5px; line-height: 1.5; display: block; }
+@media (max-width: 620px) { .goes { grid-template-columns: 1fr; } .goes div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); } }
+.goal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.goal-num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 17px; }
+.goal-num .big { color: var(--text); font-weight: 750; font-size: 30px; letter-spacing: -.02em; }
+.track { position: relative; height: 3px; margin: 22px 0 18px; background: var(--hair); border-radius: 3px; }
+.track .fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(143,184,242,.35), var(--accent) 60%, #fff);
+  box-shadow: 0 0 18px rgba(143,184,242,.55); transition: width 1.6s cubic-bezier(.33,1,.68,1);
+}
+.track .tick { position: absolute; top: -5px; width: 1px; height: 13px; background: rgba(255,255,255,.18); }
+.track .tick.stage { top: -7px; height: 17px; width: 2px; margin-left: -1px; background: rgba(255,255,255,.4); }
+.stages { display: flex; margin: -8px 0 18px; font-size: 13.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.stages div { min-width: 0; }
+.stages div + div { padding-left: 10px; }
+.stages b { display: block; color: var(--muted); font-weight: 650; font-size: 14px; }
+.stages .met b { color: var(--accent); }
+.note { color: var(--muted); font-size: 15.5px; margin: 0; }
+.first { display: none; margin: 18px 0; padding: 14px 16px; border-radius: 14px; color: var(--text); font-weight: 600; background: rgba(143,184,242,.08); box-shadow: inset 0 0 0 1px rgba(143,184,242,.35); }
+.goal.empty .track { display: none; }
+.goal.empty .first { display: block; }
+.goal.empty .stages { margin-top: 0; }
+
+/* ---------- Development progress (fed by progress.json from the dev board) ---------- */
+.progress { margin-top: 18px; }
+.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.prog-head .pct { font-variant-numeric: tabular-nums; color: var(--muted); }
+.prog-head .pct b { color: var(--text); font-weight: 750; font-size: 30px; letter-spacing: -.02em; }
+.bar2 { position: relative; height: 6px; border-radius: 6px; background: var(--hair); overflow: hidden; }
+.bar2 .d, .bar2 .g { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 6px; transition: width 1.4s cubic-bezier(.33,1,.68,1), left 1.4s cubic-bezier(.33,1,.68,1); }
+.bar2 .d { background: linear-gradient(90deg, rgba(143,184,242,.45), var(--accent)); box-shadow: 0 0 14px rgba(143,184,242,.5); }
+.bar2 .g { background: repeating-linear-gradient(-45deg, rgba(143,184,242,.38) 0 5px, rgba(143,184,242,.14) 5px 10px); background-size: 200% 100%; animation: stripes 1.2s linear infinite; }
+@keyframes stripes { to { background-position: -28px 0; } }
+.prog-big { margin: 22px 0 26px; }
+.prog-big.bar2 { height: 8px; }
+.ms { display: grid; gap: 14px; }
+.ms-row { display: grid; grid-template-columns: 170px 1fr 56px; gap: 18px; align-items: center; }
+.ms-row .nm { color: var(--text); font-weight: 600; font-size: 15.5px; }
+.ms-row .ct { color: var(--faint); font-size: 14.5px; text-align: right; font-variant-numeric: tabular-nums; }
+.ms-row.complete .ct { color: var(--ok); }
+@media (max-width: 560px) { .ms-row { grid-template-columns: 1fr 52px; } .ms-row .bar2 { grid-column: 1 / -1; grid-row: 2; } }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 14px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.legend .l-d::before { background: var(--accent); }
+.legend .l-g::before { background: repeating-linear-gradient(-45deg, rgba(143,184,242,.5) 0 3px, rgba(143,184,242,.15) 3px 6px); }
+.legend .upd { margin-left: auto; }
+
+/* ---------- Method switcher: words on a hairline with a gliding light ---------- */
+.switch { position: relative; display: flex; gap: 40px; margin: 64px 0 26px; border-bottom: 1px solid var(--hair); scroll-margin-top: 28px; }
+html { scroll-behavior: smooth; }
+.switch button {
+  position: relative; z-index: 1; appearance: none; border: 0; background: none; cursor: pointer;
+  font: 700 22px/1 "Figtree", sans-serif; letter-spacing: -.012em; color: var(--faint);
+  padding: 6px 0 18px; transition: color .25s;
+}
+.switch button:hover { color: var(--muted); }
+.switch button[aria-selected="true"] { color: var(--text); }
+.switch button:focus-visible { outline: 2px solid #C4CEE0; outline-offset: 6px; border-radius: 6px; }
+.switch .glide {
+  position: absolute; bottom: -2px; height: 3px; left: 0; width: 0; border-radius: 3px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(143,184,242,.16), var(--accent) 30%, var(--accent) 70%, rgba(143,184,242,.16));
+  box-shadow: 0 0 18px rgba(143,184,242,.6);
+  transition: left .55s cubic-bezier(.34,1.56,.64,1), width .55s cubic-bezier(.34,1.56,.64,1);
+}
+.switch .pool {
+  position: absolute; bottom: -40px; height: 110px; left: 0; width: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(143,184,242,.33), transparent); filter: blur(6px);
+  transition: left .6s cubic-bezier(.22,1,.36,1), width .6s cubic-bezier(.22,1,.36,1);
+}
+.panel[hidden] { display: none; }
+.panel { animation: rise .45s cubic-bezier(.22,1,.36,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Crypto panel ---------- */
+.crypto { display: grid; grid-template-columns: 216px 1fr; gap: 34px; align-items: center; }
+@media (max-width: 680px) {
+  .crypto { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .pills, .actions, .amounts { justify-content: center; }
+  /* On a phone you can't scan your own screen: amounts, address and Copy come first, QR after */
+  .crypto > div:last-child { order: -1; width: 100%; }
+  .qr-wrap { width: 180px; }
+}
+.qr-wrap { position: relative; width: 216px; padding: 12px; }
+.qr { background: #fff; border-radius: 18px; padding: 12px; }
+.qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+/* Target cursor (launcher focus brackets), pulsing */
+.qr-wrap i { position: absolute; width: 18px; height: 18px; border: 3px solid var(--accent); animation: bracket 1.25s ease-in-out infinite; }
+.qr-wrap i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; --dx: -1; --dy: -1; }
+.qr-wrap i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; --dx: 1; --dy: -1; }
+.qr-wrap i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; --dx: -1; --dy: 1; }
+.qr-wrap i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; --dx: 1; --dy: 1; }
+@keyframes bracket { 50% { transform: translate(calc(var(--dx) * 3px), calc(var(--dy) * 3px)); } }
+
+/* Suggested amounts: an anchor only (the wallet still asks for the amount) */
+.amounts { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+.amounts button {
+  appearance: none; border: 0; cursor: pointer; position: relative; border-radius: 12px; padding: 10px 16px; min-width: 64px;
+  font: 700 16px/1 "Figtree", sans-serif; color: var(--muted); background: rgba(0,0,0,.22); box-shadow: inset 0 0 0 1px var(--hair);
+  transition: color .2s, box-shadow .2s, background .2s;
+}
+.amounts button:hover { color: var(--text); }
+.amounts button[aria-pressed="true"] { color: var(--text); background: rgba(143,184,242,.12); box-shadow: inset 0 0 0 1.3px var(--accent), 0 0 18px -6px rgba(143,184,242,.6); }
+.amounts button:focus-visible { outline: 2px solid #C4CEE0; outline-offset: 3px; }
+.amounts em { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font: 700 10.5px/1 "Figtree", sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #0E0F14; background: var(--accent); padding: 3px 7px; border-radius: 99px; white-space: nowrap; }
+.impact { color: var(--muted); font-size: 15px; margin: 8px 0 18px; min-height: 1.5em; }
+.impact b { color: var(--text); }
+.helpout { margin-top: 18px; color: var(--muted); font-size: 15.5px; text-align: center; }
+.helpout a { font-weight: 650; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.pill { font-size: 14px; font-weight: 600; padding: 5px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); color: var(--muted); }
+.pill.net { color: var(--accent); box-shadow: inset 0 0 0 1px rgba(143,184,242,.5); }
+.addr {
+  font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; color: var(--muted);
+  padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px var(--hair);
+}
+.addr b { color: var(--text); font-weight: 700; }
+.actions { display: flex; gap: 14px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+
+/* The one white pill (like the launcher's Play button), with a periodic specular glint */
+.play {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 8px 22px 8px 8px;
+  background: #F4F5F8; color: #0E0F14; font: 700 16px/1 "Figtree", sans-serif;
+  box-shadow: 0 8px 30px -10px rgba(143,184,242,.55); transition: transform .15s;
+}
+.play:active { transform: scale(.97); }
+.play:focus-visible { outline: 3px solid #C4CEE0; outline-offset: 3px; }
+.play .dot { width: 30px; height: 30px; border-radius: 50%; background: #14161D; display: grid; place-items: center; }
+.play .dot svg { width: 15px; height: 15px; stroke: var(--accent); }
+.play::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat;
+  mix-blend-mode: soft-light; animation: glint 4.5s ease-in-out infinite;
+}
+@keyframes glint { 0%, 70% { background-position: 150% 0; } 95%, 100% { background-position: -150% 0; } }
+/* "Copied" feedback lives inside the button, so the button stays centred */
+.play .ic-check { display: none; }
+.play.done .ic-copy { display: none; }
+.play.done .ic-check { display: block; stroke: var(--ok); }
+.play .label { min-width: 6.6em; text-align: left; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.check { color: var(--faint); font-size: 14.5px; margin: 14px 0 0; }
+.check b { color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+/* ---------- Verify-before-you-send (kept prominent on purpose) ---------- */
+.official {
+  display: flex; align-items: center; gap: 12px; margin: 30px 0 0;
+  padding: 12px 16px; border-radius: 16px; font-size: 15px; color: var(--muted);
+  background: rgba(255,196,92,.06); box-shadow: inset 0 0 0 1px rgba(255,196,92,.35);
+}
+.official strong { color: var(--text); }
+.official .ic { flex: 0 0 auto; width: 22px; height: 22px; stroke: var(--warn); }
+.verify {
+  position: relative; margin: 0 0 30px; padding: 22px 22px 20px; border-radius: 20px;
+  background: linear-gradient(rgba(255,196,92,.07), rgba(255,196,92,.03));
+  box-shadow: inset 0 0 0 1.3px rgba(255,196,92,.55), 0 0 40px -12px rgba(255,196,92,.35);
+}
+.verify h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 20px; font-weight: 750; letter-spacing: -.012em; color: var(--text); }
+.verify h3 svg { width: 24px; height: 24px; stroke: var(--warn); flex: 0 0 auto; }
+.verify ol { margin: 0; padding-left: 22px; color: var(--muted); font-size: 16px; }
+.verify ol li { margin: 7px 0; }
+.verify ol b { color: var(--text); }
+.verify code { font: 700 15px ui-monospace, Menlo, monospace; color: var(--text); background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 6px; }
+.verify .go {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; border-radius: 999px;
+  color: var(--text); font-weight: 650; box-shadow: inset 0 0 0 1px rgba(255,196,92,.6);
+}
+.verify .go:hover { text-decoration: none; background: rgba(255,196,92,.1); }
+/* Phones: same three checks and the same amber frame, in less space */
+@media (max-width: 680px) {
+  .panel.glass { padding: 18px; }
+  .verify { margin-bottom: 22px; padding: 14px 14px 12px; border-radius: 16px; }
+  .verify h3 { font-size: 17px; margin-bottom: 8px; gap: 8px; }
+  .verify h3 svg { width: 20px; height: 20px; }
+  .verify ol { font-size: 14.5px; padding-left: 18px; line-height: 1.45; }
+  .verify ol li { margin: 4px 0; }
+  .verify code { font-size: 13.5px; padding: 0 4px; white-space: nowrap; }
+  .verify .go { margin-top: 10px; padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  .official { margin-top: 24px; padding: 10px 12px; font-size: 14px; align-items: flex-start; }
+  .official .ic { width: 20px; height: 20px; margin-top: 1px; }
+}
+
+.rules { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--hair); display: grid; gap: 10px; }
+.rule { display: flex; gap: 12px; align-items: baseline; color: var(--muted); font-size: 15.5px; }
+.rule .k { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-1px); }
+.rule.good .k { background: var(--ok); box-shadow: 0 0 10px rgba(98,210,168,.6); }
+.rule.bad .k { background: #F0777F; box-shadow: 0 0 10px rgba(240,119,127,.55); }
+.rule.warn .k { background: var(--warn); box-shadow: 0 0 10px rgba(255,196,92,.55); }
+.rule strong { color: var(--text); font-weight: 650; }
+
+details { margin-top: 22px; border-top: 1px solid var(--hair); padding-top: 16px; }
+summary { cursor: pointer; font-weight: 650; color: var(--text); list-style: none; display: flex; align-items: center; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; color: var(--accent); font-weight: 700; width: 14px; transition: transform .25s; }
+details[open] summary::before { transform: rotate(45deg); }
+ol { margin: 12px 0 0; padding-left: 22px; color: var(--muted); }
+ol li { margin: 6px 0; }
+ol b { color: var(--text); }
+
+/* ---------- Card (Patreon) panel ---------- */
+/* StarBorder (React Bits): a light orbiting a hairline track. Outline only, no filled box. */
+@property --sb-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.star {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 24px; border-radius: 999px; color: var(--text); font-weight: 650; background: rgba(12,12,15,.4);
+}
+.star:hover { text-decoration: none; }
+.star::before, .star::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
+.star::before { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.star::after {
+  padding: 1.3px;
+  background: conic-gradient(from var(--sb-a), transparent 0 72%, rgba(143,184,242,.2) 86%, #fff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 5px rgba(143,184,242,.7)); animation: orbit 4s linear infinite;
+}
+.star:hover::after { animation-duration: 1.6s; }
+.star[aria-disabled="true"] { color: var(--faint); cursor: default; }
+@keyframes orbit { to { --sb-a: 360deg; } }
+.soon { color: var(--faint); font-size: 14.5px; margin-top: 14px; }
+
+footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 14.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer p { margin: 0; max-width: 520px; }
+
+/* Click spark canvas */
+#spark { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .shiny, .qr-wrap i, .play::after, .star::after, .panel, .bar2 .g { animation: none !important; }
+  .bar2 .d, .bar2 .g { transition: none; }
+  html { scroll-behavior: auto; }
+  .shiny { background: none; -webkit-text-fill-color: currentColor; }
+  .track .fill, .switch .glide, .switch .pool { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="spark" aria-hidden="true"></canvas>
+
+<main>
+  <nav class="top">
+    <a class="brand" href="https://github.com/Skysbed/PCPS4"><img src="icon0.png" alt="">PCPS4</a>
+    <a class="gh" href="https://github.com/Skysbed/PCPS4">GitHub ↗</a>
+  </nav>
+
+  <header>
+    <div class="caps">Support the project</div>
+    <h1><span class="shiny">Keep PCPS4 going</span></h1>
+    <p class="lead"><b style="color:var(--text)">PCPS4 runs Windows PC games on a PS4.</b> I build it on my own, and every build is free for anyone to use.</p>
+    <p class="story">Getting here has taken countless late nights, a lot of my own money, and more crashes than I can count. If PCPS4 has let you play something you never thought your PS4 could run, or saved you buying a gaming PC, I'd be really grateful if you chipped in. <b style="color:var(--text)">Any amount helps</b>, and I promise to keep pushing PCPS4 further.</p>
+    <div class="cta">
+      <a class="play" href="#donate"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span>Donate any amount</span></a>
+      <a class="ghost" href="https://github.com/Skysbed/PCPS4">Star it on GitHub ↗</a>
+    </div>
+    <div class="chips"><span class="chip">Open source</span><span class="chip">One developer</span><span class="chip">Free to use</span></div>
+  </header>
+
+  <div class="official" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Only trust addresses that match the official PCPS4 GitHub page</strong> (<a href="https://github.com/Skysbed/PCPS4#support-pcps4">github.com/Skysbed/PCPS4</a>). Copies of this page with a different address could exist.</span></div>
+
+  <div class="switch" id="donate" role="tablist" aria-label="Ways to donate">
+    <span class="pool" aria-hidden="true"></span>
+    <button role="tab" id="tab-usdc" aria-controls="p-usdc" aria-selected="true">USDC</button>
+    <button role="tab" id="tab-card" aria-controls="p-card" aria-selected="false" tabindex="-1">Card</button>
+    <span class="glide" aria-hidden="true"></span>
+  </div>
+
+  <section class="panel glass spot" id="p-usdc" role="tabpanel" aria-labelledby="tab-usdc">
+    <div class="verify" role="note" aria-labelledby="verify-title">
+      <h3 id="verify-title"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Check before you send</h3>
+      <ol>
+        <li>The address must <b>start with</b> <code>0x4918dd</code> and <b>end with</b> <code>d6757f</code>.</li>
+        <li>It must <b>match the one in the official GitHub README</b>. If it doesn't, someone copied this page: don't send.</li>
+        <li>PCPS4 will <b>never message you</b> an address, ask you to "verify your wallet", or ask for your seed phrase.</li>
+      </ol>
+      <a class="go" href="https://github.com/Skysbed/PCPS4#support-pcps4">Compare with the GitHub README ↗</a>
+    </div>
+
+    <div class="crypto" id="crypto">
+      <div class="qr-wrap"><i></i><i></i><i></i><i></i><div class="qr"><img src="usdc-base-qr.svg" alt="QR code of the PCPS4 USDC address"></div></div>
+      <div>
+        <div class="amounts" role="group" aria-label="Suggested amounts in US dollars">
+          <button type="button" data-usd="5" aria-pressed="false">$5</button>
+          <button type="button" data-usd="20" aria-pressed="true">$20<em>Suggested</em></button>
+          <button type="button" data-usd="50" aria-pressed="false">$50</button>
+          <button type="button" data-usd="0" aria-pressed="false">Other</button>
+        </div>
+        <p class="impact" id="impact" aria-live="polite"></p>
+        <div class="pills"><span class="pill">Coin: USDC</span><span class="pill net">Network: Base</span><span class="pill">Any amount</span></div>
+        <div class="addr" id="addr"><b>0x4918dd</b>d712990b7a52c20c35af2227f5d1<b>d6757f</b></div>
+        <div class="actions">
+          <button class="play" id="copy" type="button">
+            <span class="dot"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="label" id="copy-label">Copy address</span>
+          </button>
+          <span class="sr" id="copied" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule good"><span class="k"></span><span><strong>Base is best:</strong> fees are a few cents. Polygon, Arbitrum and Optimism also reach this address (on Polygon, send native USDC, not USDC.e).</span></div>
+      <div class="rule bad"><span class="k"></span><span><strong>Only send USDC</strong>, and not on Solana or Tron. Those can't reach it.</span></div>
+      <div class="rule warn"><span class="k"></span><span><strong>No refunds on-chain</strong>, so check the address before you hit send.</span></div>
+    </div>
+
+    <details>
+      <summary>New to this? Sending from the Coinbase app</summary>
+      <ol>
+        <li>Tap <b>Send</b> and choose <b>USDC</b>.</li>
+        <li>Enter any amount you like. A dollar helps, and so does a hundred.</li>
+        <li>Paste the address above, or scan the QR code.</li>
+        <li>When it asks for the network, pick <b>Base</b>.</li>
+        <li>Check the first and last characters, then send.</li>
+      </ol>
+      <p class="check">Kraken, Binance, MetaMask and Rabby work the same way: coin USDC, network Base.</p>
+    </details>
+  </section>
+
+  <section class="panel glass spot" id="p-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+    <div class="caps">Monthly</div>
+    <h2 style="margin:8px 0 10px">Patreon</h2>
+    <p class="note">Pay with any card or PayPal, in your own currency. Pick a tier, then raise it to any amount above the tier price if you want to give more. Monthly supporters get early access to new builds.</p>
+    <div style="margin-top:22px">
+      <!-- TODO: real Patreon link, then remove aria-disabled -->
+      <a class="star" href="#" aria-disabled="true" onclick="return false">Patreon page coming soon</a>
+    </div>
+    <p class="soon">Until then, USDC is the way to chip in, with any amount.</p>
+  </section>
+  <p class="helpout">Can't donate right now? That's fine. <a href="https://github.com/Skysbed/PCPS4">Star the repo</a>, share PCPS4 with a friend, or report a bug. It all helps.</p>
+
+  <!-- GOAL: update data-raised / data-target by hand when donations come in. -->
+  <section class="goal glass spot" id="goal" data-raised="0" data-target="700">
+    <div class="caps">This month's goal</div>
+    <div class="goal-row">
+      <h2>Claude Ultra + ChatGPT Pro</h2>
+      <div class="goal-num"><span class="big" id="raised">US$0</span> of <span id="target">US$700</span></div>
+    </div>
+    <p class="first">Be the first supporter: your donation starts this bar.</p>
+    <div class="track" aria-hidden="true"><span class="tick stage" id="stage-tick"></span><span class="fill" id="fill"></span></div>
+    <!-- Stages: amounts are per month, in order. The first is funded first. -->
+    <div class="stages" id="stages">
+      <div data-amount="200"><b>1. Claude Ultra</b>US$200</div>
+      <div data-amount="500"><b>2. ChatGPT Pro</b>US$500</div>
+    </div>
+    <p class="note">Claude and Codex (in ChatGPT Pro) are the two AI coding tools that do a lot of the heavy lifting on PCPS4: porting Wine, chasing crashes, testing on a real PS4. Claude Ultra comes first, then ChatGPT Pro. More of both means Steam and more games working sooner.</p>
+    <div class="goes" aria-label="Where your money goes">
+      <div><b>The tools</b><span>Claude Ultra first, then ChatGPT Pro: they're what make updates come faster.</span></div>
+      <div><b>The test PS4</b><span>Keeping the console switched on for testing, and the odd bit of hardware.</span></div>
+      <div><b>Me</b><span>Anything past that goes to me, so I can keep putting my time into PCPS4.</span></div>
+    </div>
+  </section>
+
+  <section class="progress glass spot" id="progress" aria-labelledby="prog-title">
+    <div class="caps">Development progress</div>
+    <div class="prog-head">
+      <h2 id="prog-title">On the way to Steam and more games</h2>
+      <div class="pct"><b id="prog-done">0</b> of <span id="prog-total">0</span> done</div>
+    </div>
+    <div class="bar2 prog-big" aria-hidden="true"><span class="d" id="prog-d"></span><span class="g" id="prog-g"></span></div>
+    <div class="ms" id="ms"></div>
+    <div class="legend"><span class="l-d">Done</span><span class="l-g">Being worked on</span><span class="upd" id="prog-upd"></span></div>
+    <p class="note" style="margin-top:14px">Live from the PCPS4 dev board. Curious what already runs? See <a href="https://github.com/Skysbed/PCPS4#what-works-today">what works today</a>.</p>
+  </section>
+  <script type="application/json" id="progress-snapshot">{"updated":"2026-12-08T17:20:00+05:30","overall":{"done":12,"doing":3,"total":35},"milestones":[{"name":"Engine & stability","done":6,"doing":1,"total":15},{"name":"Graphics","done":5,"doing":0,"total":7},{"name":"Steam","done":0,"doing":0,"total":3},{"name":"Games & media","done":0,"doing":1,"total":6},{"name":"Next release","done":1,"doing":1,"total":4}]}</script>
+
+
+  <footer>
+    <p>Donations are gifts to me and the project. They don't buy anything. Thank you, it really means a lot.</p>
+    <a href="https://github.com/Skysbed/PCPS4">PCPS4 on GitHub ↗</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var ADDRESS = '0x4918ddd712990b7a52c20c35af2227f5d1d6757f';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Safety: the shown address must match the copied one exactly, or hide the crypto panel.
+  var addrOk = document.getElementById('addr').textContent.trim() === ADDRESS;
+  if (!addrOk) {
+    document.getElementById('p-usdc').innerHTML = '<h2>Address check failed</h2><p class="note">Please don\'t send anything. Report this on GitHub.</p>';
+  }
+
+  // Suggested amounts (an anchor only; the donor types the amount in their wallet).
+  // Claude Ultra is US$200 a month, about US$6.70 a day.
+  var IMPACT = {
+    5: 'Send <b>5 USDC</b>: most of a day of Claude Ultra working on PCPS4.',
+    20: 'Send <b>20 USDC</b>: about three days of Claude Ultra working on PCPS4.',
+    50: 'Send <b>50 USDC</b>: about a week of Claude Ultra working on PCPS4.',
+    0: 'Send <b>any amount you like</b> in USDC. A dollar helps, and so does a hundred.'
+  };
+  var amtBtns = Array.prototype.slice.call(document.querySelectorAll('.amounts button'));
+  var impactEl = document.getElementById('impact');
+  function pickAmount(btn) {
+    amtBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    impactEl.innerHTML = IMPACT[btn.dataset.usd] || IMPACT[0];
+  }
+  amtBtns.forEach(function (b) { b.addEventListener('click', function () { pickAmount(b); }); });
+  if (amtBtns.length) pickAmount(amtBtns[1]);
+
+  // Goal: CountUp (React Bits) + track fill
+  var g = document.getElementById('goal');
+  var raised = Number(g.dataset.raised) || 0, target = Number(g.dataset.target) || 1;
+  document.getElementById('target').textContent = 'US$' + target;
+  var rEl = document.getElementById('raised');
+  function fmt(n) { return 'US$' + Math.round(n).toLocaleString('en-US'); }
+  // Stage labels sized by amount, with a marker where each stage ends
+  var stages = Array.prototype.slice.call(document.querySelectorAll('#stages > div'));
+  var acc = 0;
+  stages.forEach(function (st, i) {
+    var amt = Number(st.dataset.amount) || 0;
+    st.style.flex = amt + ' 1 0';
+    acc += amt;
+    if (raised >= acc) st.classList.add('met');
+    if (i === 0) document.getElementById('stage-tick').style.left = (acc / target * 100) + '%';
+  });
+  if (!raised) {
+    // Before the first donation, show the goal size instead of "US$0 of ..."
+    g.classList.add('empty');
+    var gn = g.querySelector('.goal-num');
+    gn.textContent = '';
+    var big = document.createElement('span'); big.className = 'big'; big.textContent = 'US$' + target;
+    gn.appendChild(big); gn.appendChild(document.createTextNode(' a month'));
+  }
+  function startGoal() {
+    var pct = Math.max(0, Math.min(100, raised / target * 100));
+    document.getElementById('fill').style.width = (pct ? Math.max(pct, 1.5) : 0) + '%';
+    if (reduce || !raised) { rEl.textContent = fmt(raised); return; }
+    var t0 = performance.now(), dur = 1600;
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      rEl.textContent = fmt(raised * e);
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  rEl.textContent = fmt(0);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); startGoal(); } }, { threshold: .4 });
+    io.observe(g);
+  } else startGoal();
+
+  // Development progress: progress.json (regenerated from the dev board), else the embedded snapshot
+  (function () {
+    var box = document.getElementById('progress'); if (!box) return;
+    function num(v) { v = Number(v); return isFinite(v) && v >= 0 ? Math.floor(v) : 0; }
+    function render(data) {
+      var o = data && data.overall || {}, total = num(o.total), done = Math.min(num(o.done), total), doing = Math.min(num(o.doing), total - done);
+      document.getElementById('prog-total').textContent = total;
+      var dEl = document.getElementById('prog-done');
+      var pd = total ? done / total * 100 : 0, pg = total ? doing / total * 100 : 0;
+      var list = document.getElementById('ms'); list.textContent = '';
+      var rows = (data && data.milestones || []).slice(0, 12);
+      var bars = [];
+      rows.forEach(function (m) {
+        var t = num(m.total); if (!t) return;
+        var d = Math.min(num(m.done), t), g = Math.min(num(m.doing), t - d);
+        var row = document.createElement('div'); row.className = 'ms-row' + (d === t ? ' complete' : '');
+        var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = String(m.name || '').slice(0, 40);
+        var bar = document.createElement('div'); bar.className = 'bar2';
+        var bd = document.createElement('span'); bd.className = 'd'; var bg = document.createElement('span'); bg.className = 'g';
+        bar.appendChild(bd); bar.appendChild(bg);
+        var ct = document.createElement('div'); ct.className = 'ct'; ct.textContent = d + '/' + t;
+        row.setAttribute('aria-label', nm.textContent + ': ' + d + ' of ' + t + ' done' + (g ? ', ' + g + ' in progress' : ''));
+        row.appendChild(nm); row.appendChild(bar); row.appendChild(ct); list.appendChild(row);
+        bars.push([bd, bg, d / t * 100, g / t * 100]);
+      });
+      bars.push([document.getElementById('prog-d'), document.getElementById('prog-g'), pd, pg]);
+      var when = data && data.updated ? new Date(data.updated) : null;
+      document.getElementById('prog-upd').textContent = when && !isNaN(when) ? 'Updated ' + when.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+      function go() {
+        bars.forEach(function (b) { b[0].style.width = b[2] + '%'; b[1].style.left = b[2] + '%'; b[1].style.width = b[3] + '%'; });
+        if (reduce || !done) { dEl.textContent = done; return; }
+        var t0 = performance.now();
+        (function step(now) { var t = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - t, 3); dEl.textContent = Math.round(done * e); if (t < 1) requestAnimationFrame(step); })(t0);
+      }
+      if ('IntersectionObserver' in window) {
+        var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); go(); } }, { threshold: .3 });
+        io2.observe(box);
+      } else go();
+    }
+    var snapshot = null;
+    try { snapshot = JSON.parse(document.getElementById('progress-snapshot').textContent); } catch (x) {}
+    if (window.fetch && location.protocol !== 'file:') {
+      fetch('progress.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(render, function () { render(snapshot); });
+    } else render(snapshot);
+  })();
+
+  // Method switcher with the launcher's gliding light
+  var tabs = [].slice.call(document.querySelectorAll('.switch [role=tab]'));
+  var glide = document.querySelector('.switch .glide'), pool = document.querySelector('.switch .pool');
+  function place(btn) {
+    var w = btn.offsetWidth, l = btn.offsetLeft;
+    glide.style.left = (l - 6) + 'px'; glide.style.width = (w + 12) + 'px';
+    var pw = w * 1.2 + 100; pool.style.left = (l + w / 2 - pw / 2) + 'px'; pool.style.width = pw + 'px';
+  }
+  function select(btn, focus) {
+    tabs.forEach(function (t) {
+      var on = t === btn;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    place(btn); if (focus) btn.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+  function placeCurrent() { place(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]); }
+  placeCurrent(); window.addEventListener('resize', placeCurrent);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCurrent);
+
+  // SpotlightCard (React Bits): light follows the pointer, fades in within 80px
+  var cards = [].slice.call(document.querySelectorAll('.spot'));
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    var state = cards.map(function () { return { x: 0, y: 0, p: 0, tp: 0 }; }), mx = -9999, my = -9999, running = false;
+    window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!running) { running = true; requestAnimationFrame(tick); } }, { passive: true });
+    function tick() {
+      var busy = false;
+      cards.forEach(function (c, i) {
+        if (c.hidden) return;
+        var r = c.getBoundingClientRect(), s = state[i];
+        var dx = Math.max(r.left - mx, 0, mx - r.right), dy = Math.max(r.top - my, 0, my - r.bottom);
+        var gap = Math.hypot(dx, dy); s.tp = gap >= 80 ? 0 : Math.pow(1 - gap / 80, 2);
+        s.x += (mx - r.left - s.x) * .3; s.y += (my - r.top - s.y) * .3; s.p += (s.tp - s.p) * .15;
+        c.style.setProperty('--sx', s.x + 'px'); c.style.setProperty('--sy', s.y + 'px'); c.style.setProperty('--sp', s.p.toFixed(3));
+        if (Math.abs(s.tp - s.p) > .002) busy = true;
+      });
+      if (busy) requestAnimationFrame(tick); else running = false;
+    }
+  }
+
+  // Click spark (React Bits / launcher): 12 rays from the click point
+  var cv = document.getElementById('spark'), ctx = cv.getContext('2d'), sparks = [], dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+  size(); window.addEventListener('resize', size);
+  function burst(x, y) {
+    if (reduce) return;
+    var t0 = performance.now();
+    for (var k = 0; k < 12; k++) sparks.push({ x: x, y: y, a: k * Math.PI / 6, t0: t0 });
+    if (sparks.length === 12) requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    sparks = sparks.filter(function (s) {
+      var t = (now - s.t0) / 450; if (t >= 1) return false;
+      var e = 1 - Math.pow(1 - t, 3), r0 = 10 + 30 * e, r1 = r0 + 14 * (1 - e);
+      ctx.strokeStyle = 'rgba(244,245,248,' + (1 - t) + ')'; ctx.lineWidth = 2.5 * dpr; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo((s.x + Math.cos(s.a) * r0) * dpr, (s.y + Math.sin(s.a) * r0) * dpr);
+      ctx.lineTo((s.x + Math.cos(s.a) * r1) * dpr, (s.y + Math.sin(s.a) * r1) * dpr);
+      ctx.stroke(); return true;
+    });
+    if (sparks.length) requestAnimationFrame(draw); else ctx.clearRect(0, 0, cv.width, cv.height);
+  }
+
+  // Copy button
+  var btn = document.getElementById('copy'), ok = document.getElementById('copied');
+  if (btn && addrOk) btn.addEventListener('click', function (e) {
+    var label = document.getElementById('copy-label');
+    function done() {
+      btn.classList.add('done'); label.textContent = 'Copied'; ok.textContent = 'Address copied';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove('done'); label.textContent = 'Copy address'; ok.textContent = ''; }, 1800);
+      burst(e.clientX, e.clientY);
+    }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = ADDRESS; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ADDRESS).then(done, fallback); else fallback();
+  });
+})();
+</script>
+</body>
+</html>

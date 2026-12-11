@@ -136,6 +136,35 @@ This project is assembled from, and impossible without, these projects:
   jailbroken PS5, built on the same underlying stack; a PS4 equivalent is the
   gap this project targets.
 
+## Support PCPS4
+
+I build PCPS4 on my own, and every build is free for anyone to use. It has taken countless
+late nights, a lot of my own money, and more crashes than I can count. If PCPS4 has brought
+your PS4 back to life, or saved you buying a gaming PC, I'd be really grateful if you chipped
+in. Any amount helps.
+
+- **Crypto:** send **USDC** on the **Base** network to
+
+  `0x4918ddd712990b7a52c20c35af2227f5d1d6757f`
+
+  <img src="docs/donate/usdc-base-qr.svg" width="160" alt="QR code of the PCPS4 USDC address">
+
+  Only send USDC. Base is best (fees are cents); Polygon, Arbitrum and Optimism also reach
+  this address (on Polygon, native USDC, not USDC.e). Solana and Tron can't.
+
+  > **This README is the official source for this address.** It starts `0x4918dd` and ends
+  > `d6757f`. If a page, video or message shows a different address for PCPS4, it isn't me.
+  > I'll never DM you an address.
+
+- **Card or PayPal:** Patreon, coming soon.
+
+This month's goal is Claude Ultra (US$200/month), then ChatGPT Pro (US$500/month, for Codex):
+the two AI coding tools that do a lot of the heavy lifting on PCPS4. After that, donations keep
+the test PS4 running, and the rest supports me so I can keep working on it.
+[See the goal and step-by-step help](https://skysbed.github.io/PCPS4/donate/).
+
+Can't donate? Starring the repo, sharing PCPS4 or reporting a bug helps too. Thank you. ❤️
+
 ## License
 
 PCPS4 is open source and free, but not for sale. The Wine engine parts stay
