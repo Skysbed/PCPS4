@@ -18,7 +18,7 @@
   <a href="https://github.com/Skysbed/PCPS4/discussions/categories/q-a">Get help</a>
 </p>
 
-**Compatibility in v0.5.1-alpha.** PCPS4 is experimental. Most Windows games may still fail to load, show a black screen, or exit before the first frame. The launcher can recognize a game even when the PS4 graphics driver or the Windows compatibility layer lacks a feature its engine needs. The [tested games below](#what-works-today) list results from specific builds. We’ll update those results as compatibility improves.
+**Compatibility in v0.5.1-alpha.** PCPS4 is experimental. Most Windows games may still fail to load, show a black screen, or exit before the first frame. The launcher can recognize a game even when the PS4 graphics driver or the Windows compatibility layer lacks a feature its engine needs. The [tested games below](#what-works-today) list results from specific builds. We’ll update those results as compatibility improves. **Use it at your own risk:** see the [disclaimer](#disclaimer).
 
 > ### 🎄 An early Christmas present
 > I thought a handful of people would ever see this. Thousands of you downloaded it.
@@ -185,6 +185,15 @@ This project is assembled from, and impossible without, these projects:
 - [playden-ps5](https://github.com/leolobato/playden-ps5) — Steam + Wine on a
   jailbroken PS5, built on the same underlying stack; a PS4 equivalent is the
   gap this project targets.
+
+## Disclaimer
+
+- **Use at your own risk.** PCPS4 is experimental. It comes as is, with no warranty, and I'm not liable for any damage or loss from using it, as far as the law allows. It can freeze the console, and it could lose save data or other data on the PS4. Back up anything you care about first.
+- **Your console, your choice.** PCPS4 needs a PS4 that is already jailbroken. It doesn't include or provide any jailbreak or exploit. Jailbreaking is your own decision and may void your console's warranty.
+- **Only use games you own.** PCPS4 includes no games, and I won't help anyone get them. Don't use it for piracy.
+- **Online services.** Using Steam or online games through PCPS4 may break those services' terms, and anti-cheat systems may flag your account. Doing so is at your own risk.
+- **Not affiliated.** PCPS4 is an independent project, not affiliated with or endorsed by Sony Interactive Entertainment, Microsoft, Valve or any game developer. PlayStation and PS4 are trademarks of Sony Interactive Entertainment; Windows and DirectX are trademarks of Microsoft; Steam is a trademark of Valve. All other trademarks belong to their owners and are used only to describe compatibility.
+- **No Sony or Microsoft software is included.** PCPS4 uses Wine, Mesa and DXVK, which are written independently, not Windows or PlayStation system files.
 
 ## License
 
