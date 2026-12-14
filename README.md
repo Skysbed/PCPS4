@@ -14,7 +14,7 @@
   <a href="https://skysbed.github.io/PCPS4/">Website</a> &nbsp;·&nbsp;
   <a href="#install-pcps4-and-add-your-first-game">Install</a> &nbsp;·&nbsp;
   <a href="#what-works-today">What works</a> &nbsp;·&nbsp;
-  <a href="#support-pcps4">Donate with USDC</a> &nbsp;·&nbsp;
+  <a href="#support-pcps4">Donate</a> &nbsp;·&nbsp;
   <a href="https://github.com/Skysbed/PCPS4/discussions/categories/q-a">Get help</a>
 </p>
 
@@ -93,7 +93,7 @@ in. Any amount helps.
   > `d6757f`. If a page, video or message shows a different address for PCPS4, it isn't me.
   > I'll never DM you an address.
 
-- **Card or PayPal:** a Patreon page is coming soon.
+- **PayPal or card:** [donate with PayPal or any card](https://www.paypal.com/donate/?hosted_button_id=VFNU9ZJ99MYXY), one-off or monthly. PayPal shows the name **INNONET**: that's the business account that collects PayPal donations for PCPS4.
 
 The current goal is Claude Ultra (US$200/month), then ChatGPT Pro (US$500/month, for Codex):
 the two AI coding tools that do a lot of the heavy lifting on PCPS4. After that, donations keep
