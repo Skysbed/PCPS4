@@ -460,7 +460,7 @@ footer p { margin: 0; max-width: 520px; }
   </section>
   <p class="helpout">Can't donate right now? That's fine. <a href="https://github.com/Skysbed/PCPS4">Star the repo</a>, share PCPS4 with a friend, or report a bug. It all helps.</p>
 
-  <!-- GOAL: update data-raised / data-target by hand when donations come in. -->
+  <!-- GOAL: the total comes from raised.json, updated hourly by .github/workflows/donations.yml. data-raised is only the fallback. -->
   <section class="goal glass spot" id="goal" data-raised="0" data-target="700">
     <div class="caps">This month's goal</div>
     <div class="goal-row">
@@ -535,26 +535,35 @@ footer p { margin: 0; max-width: 520px; }
   var raised = Number(g.dataset.raised) || 0, target = Number(g.dataset.target) || 1;
   document.getElementById('target').textContent = 'US$' + target;
   var rEl = document.getElementById('raised');
+  var gn = g.querySelector('.goal-num'), gnOrig = gn.cloneNode(true);
   function fmt(n) { return 'US$' + Math.round(n).toLocaleString('en-US'); }
-  // Stage labels sized by amount, with a marker where each stage ends
   var stages = Array.prototype.slice.call(document.querySelectorAll('#stages > div'));
-  var acc = 0;
-  stages.forEach(function (st, i) {
-    var amt = Number(st.dataset.amount) || 0;
-    st.style.flex = amt + ' 1 0';
-    acc += amt;
-    if (raised >= acc) st.classList.add('met');
-    if (i === 0) document.getElementById('stage-tick').style.left = (acc / target * 100) + '%';
-  });
-  if (!raised) {
-    // Before the first donation, show the goal size instead of "US$0 of ..."
-    g.classList.add('empty');
-    var gn = g.querySelector('.goal-num');
-    gn.textContent = '';
-    var big = document.createElement('span'); big.className = 'big'; big.textContent = 'US$' + target;
-    gn.appendChild(big); gn.appendChild(document.createTextNode(' a month'));
+  // Stage labels sized by amount, with a marker where each stage ends
+  function layoutGoal() {
+    var acc = 0;
+    stages.forEach(function (st, i) {
+      var amt = Number(st.dataset.amount) || 0;
+      st.style.flex = amt + ' 1 0';
+      acc += amt;
+      st.classList.toggle('met', raised >= acc);
+      if (i === 0) document.getElementById('stage-tick').style.left = (acc / target * 100) + '%';
+    });
+    if (!raised) {
+      // Before the first donation, show the goal size instead of "US$0 of ..."
+      g.classList.add('empty');
+      gn.textContent = '';
+      var big = document.createElement('span'); big.className = 'big'; big.textContent = 'US$' + target;
+      gn.appendChild(big); gn.appendChild(document.createTextNode(' a month'));
+    } else if (g.classList.contains('empty')) {
+      g.classList.remove('empty');
+      gn.replaceWith(gnOrig); gn = gnOrig;
+      rEl = document.getElementById('raised');
+      document.getElementById('target').textContent = 'US$' + target;
+    }
   }
+  var goalSeen = false;
   function startGoal() {
+    goalSeen = true;
     var pct = Math.max(0, Math.min(100, raised / target * 100));
     document.getElementById('fill').style.width = (pct ? Math.max(pct, 1.5) : 0) + '%';
     if (reduce || !raised) { rEl.textContent = fmt(raised); return; }
@@ -565,11 +574,26 @@ footer p { margin: 0; max-width: 520px; }
       if (t < 1) requestAnimationFrame(step);
     })(t0);
   }
+  layoutGoal();
   rEl.textContent = fmt(0);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); startGoal(); } }, { threshold: .4 });
     io.observe(g);
   } else startGoal();
+  // Live total: counted hourly from the blockchain by a GitHub Action (raised.json)
+  (function () {
+    var urls = ['https://raw.githubusercontent.com/Skysbed/PCPS4/main/docs/donate/raised.json', 'raised.json'];
+    function tryNext(i) {
+      if (i >= urls.length || !window.fetch) return;
+      fetch(urls[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var v = Number(d && d.total_usd);
+        if (!isFinite(v) || v < 0 || v === raised) return;
+        raised = v; layoutGoal();
+        if (goalSeen) startGoal();
+      }).catch(function () { tryNext(i + 1); });
+    }
+    tryNext(0);
+  })();
 
   // Development progress: progress.json (regenerated from the dev board), else the embedded snapshot
   (function () {
