@@ -18,7 +18,20 @@
   <a href="https://github.com/Skysbed/PCPS4/discussions/categories/q-a">Get help</a>
 </p>
 
-**Compatibility in v0.5.1-alpha.** PCPS4 is experimental. Most Windows games may still fail to load, show a black screen, or exit before the first frame. The launcher can recognize a game even when the PS4 graphics driver or the Windows compatibility layer lacks a feature its engine needs. The [tested games below](#what-works-today) list results from specific builds. We’ll update those results as compatibility improves. **Use it at your own risk:** see the [disclaimer](#disclaimer).
+## Coming next: PCPS4 Desktop
+
+![The PCPS4 desktop](docs/pcps4-desktop.png)
+
+The next version is planned for between 9 and 15 January. That's an estimate, and I'll try my best to make it. It isn't out yet, so v0.5.1 is still the one to download for now.
+
+- **Desktop:** your PS4 can open into a real desktop where you use Windows programs like on a PC. The launcher stays for gaming, and you can switch between the two.
+- **Saves:** PCPS4 keeps copies of your saves, so you can go back to an earlier one if something goes wrong.
+- **Steam:** I'm working on signing in, downloading the games you own and playing them, without copying everything over yourself.
+- **Graphics:** a lot of driver fixes, and many small things that make PCPS4 nicer to use.
+
+[Read more and join in](https://github.com/Skysbed/PCPS4/discussions/9)
+
+**Compatibility in v0.5.1-alpha.** PCPS4 is a work in progress. Most Windows games may still fail to load, show a black screen, or exit before the first frame. The launcher can recognize a game even when the PS4 graphics driver or the Windows compatibility layer lacks a feature its engine needs. The [tested games below](#what-works-today) list results from specific builds. We’ll update those results as compatibility improves. **Use it at your own risk:** see the [disclaimer](#disclaimer).
 
 > ### 🎄 An early Christmas present
 > I thought a handful of people would ever see this. Thousands of you downloaded it.
@@ -38,7 +51,7 @@ The preview shows the launcher with an example library. Games are supplied separ
 - **Drop a game in:** copy a game's folder to `/data/pcps4/games` over FTP and it shows up by itself. No setup file needed.
 - **Logos by themselves:** each game's logo is read from its own `.exe`. Put a `cover.png` in the folder to use your own.
 - It tells you when a game is still copying, is 32-bit (not supported yet) or is missing its program.
-- It warns you before starting an experimental multi-process game, which can make the PS4 stop responding.
+- It warns you before starting a multi-process game (still a work in progress), which can make the PS4 stop responding.
 
 ## Install PCPS4 and add your first game
 
@@ -188,7 +201,7 @@ This project is assembled from, and impossible without, these projects:
 
 ## Disclaimer
 
-- **Use at your own risk.** PCPS4 is experimental. It comes as is, with no warranty, and I'm not liable for any damage or loss from using it, as far as the law allows. It can freeze the console, and it could lose save data or other data on the PS4. Back up anything you care about first.
+- **Use at your own risk.** PCPS4 is a work in progress. It comes as is, with no warranty, and I'm not liable for any damage or loss from using it, as far as the law allows. It can freeze the console, and it could lose save data or other data on the PS4. Back up anything you care about first.
 - **Your console, your choice.** PCPS4 needs a PS4 that is already jailbroken. It doesn't include or provide any jailbreak or exploit. Jailbreaking is your own decision and may void your console's warranty.
 - **Only use games you own.** PCPS4 includes no games, and I won't help anyone get them. Don't use it for piracy.
 - **Online services.** Using Steam or online games through PCPS4 may break those services' terms, and anti-cheat systems may flag your account. Doing so is at your own risk.
