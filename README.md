@@ -22,7 +22,7 @@
 
 ![The PCPS4 desktop](docs/pcps4-desktop.png)
 
-The next version is planned for between 9 and 15 January. That's an estimate, and I'll try my best to make it. It isn't out yet, so v0.5.1 is still the one to download for now.
+The next version comes out between 9 and 15 January. Until then, v0.5.1 is the one to download.
 
 - **Desktop:** your PS4 can open into a real desktop where you use Windows programs like on a PC. The launcher stays for gaming, and you can switch between the two.
 - **Saves:** PCPS4 keeps copies of your saves, so you can go back to an earlier one if something goes wrong.
